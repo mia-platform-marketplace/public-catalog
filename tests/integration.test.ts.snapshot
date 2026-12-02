@@ -35585,6 +35585,551 @@ exports[`Sync script > should match snapshot 2`] = `
           "name": "api-gateway",
           "type": "plugin",
           "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+          "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.40.2",
+          "componentId": "api-gateway-envoy",
+          "defaultDocumentationPath": "",
+          "defaultArgs": [
+            "-c",
+            "/etc/envoy/envoy.json",
+            "-l",
+            "{{LOG_LEVEL}}",
+            "--log-format",
+            "{\\"level\\":\\"%l\\",\\"time\\":\\"%Y-%m-%dT%T.%fZ\\",\\"scope\\":\\"%n\\",\\"message\\":\\"%j\\"}",
+            "--drain-time-s",
+            "50"
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultEnvironmentVariables": [],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "250Mi",
+              "min": "150Mi"
+            },
+            "cpuLimits": {
+              "min": "150m",
+              "max": "200m"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20
+            },
+            "readiness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            }
+          },
+          "containerPorts": [
+            {
+              "name": "frontend",
+              "from": 8080,
+              "to": 8080
+            },
+            {
+              "name": "backoffice",
+              "from": 8081,
+              "to": 8081
+            },
+            {
+              "name": "admin",
+              "from": 9901,
+              "to": 9901
+            }
+          ],
+          "execPreStop": [
+            "bash",
+            "-c",
+            "echo -e 'POST /drain_listeners?graceful HTTP/1.1\\r\\nHost: localhost:9901\\r\\n\\r' > /dev/tcp/localhost/9901 && sleep 55s"
+          ],
+          "defaultTerminationGracePeriodSeconds": 60,
+          "defaultConfigMaps": [
+            {
+              "name": "api-gateway-envoy-config",
+              "mountPath": "/etc/envoy",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "endpoints"
+              }
+            }
+          ]
+        }
+      },
+      "listeners": {
+        "frontend": {
+          "name": "frontend",
+          "port": "8080",
+          "selectedByDefault": true,
+          "description": "Default listener for frontend API",
+          "ownedBy": {
+            "componentIds": [
+              "api-gateway-envoy"
+            ]
+          }
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.40.2",
+      "releaseNote": "### Changed\\n\\n- Updated Envoy to v1.40.2: stable HTTP/3 and QUIC, post-quantum TLS key exchange by default, container-aware CPU detection on by default and additional security fixes"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-30T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "envoy-api-gateway_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "orchestrators",
+    "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/envoy-api-gateway/overview"
+    },
+    "itemId": "envoy-api-gateway",
+    "name": "Envoy API Gateway",
+    "resources": {
+      "services": {
+        "api-gateway": {
+          "name": "api-gateway",
+          "type": "plugin",
+          "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+          "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.39.6",
+          "componentId": "api-gateway-envoy",
+          "defaultDocumentationPath": "",
+          "defaultArgs": [
+            "-c",
+            "/etc/envoy/envoy.json",
+            "-l",
+            "{{LOG_LEVEL}}",
+            "--log-format",
+            "{\\"level\\":\\"%l\\",\\"time\\":\\"%Y-%m-%dT%T.%fZ\\",\\"scope\\":\\"%n\\",\\"message\\":\\"%j\\"}",
+            "--drain-time-s",
+            "50"
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultEnvironmentVariables": [],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "250Mi",
+              "min": "150Mi"
+            },
+            "cpuLimits": {
+              "min": "150m",
+              "max": "200m"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20
+            },
+            "readiness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            }
+          },
+          "containerPorts": [
+            {
+              "name": "frontend",
+              "from": 8080,
+              "to": 8080
+            },
+            {
+              "name": "backoffice",
+              "from": 8081,
+              "to": 8081
+            },
+            {
+              "name": "admin",
+              "from": 9901,
+              "to": 9901
+            }
+          ],
+          "execPreStop": [
+            "bash",
+            "-c",
+            "echo -e 'POST /drain_listeners?graceful HTTP/1.1\\r\\nHost: localhost:9901\\r\\n\\r' > /dev/tcp/localhost/9901 && sleep 55s"
+          ],
+          "defaultTerminationGracePeriodSeconds": 60,
+          "defaultConfigMaps": [
+            {
+              "name": "api-gateway-envoy-config",
+              "mountPath": "/etc/envoy",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "endpoints"
+              }
+            }
+          ]
+        }
+      },
+      "listeners": {
+        "frontend": {
+          "name": "frontend",
+          "port": "8080",
+          "selectedByDefault": true,
+          "description": "Default listener for frontend API",
+          "ownedBy": {
+            "componentIds": [
+              "api-gateway-envoy"
+            ]
+          }
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.39.6",
+      "releaseNote": "### Changed\\n\\n- Updated Envoy to v1.39.6: security fixes for HTTP/2, HTTP/3, ext_authz and OAuth2, TLS keyUsage always enforced and header matching on individual values"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-30T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "envoy-api-gateway_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "orchestrators",
+    "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/envoy-api-gateway/overview"
+    },
+    "itemId": "envoy-api-gateway",
+    "name": "Envoy API Gateway",
+    "resources": {
+      "services": {
+        "api-gateway": {
+          "name": "api-gateway",
+          "type": "plugin",
+          "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+          "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.38.9",
+          "componentId": "api-gateway-envoy",
+          "defaultDocumentationPath": "",
+          "defaultArgs": [
+            "-c",
+            "/etc/envoy/envoy.json",
+            "-l",
+            "{{LOG_LEVEL}}",
+            "--log-format",
+            "{\\"level\\":\\"%l\\",\\"time\\":\\"%Y-%m-%dT%T.%fZ\\",\\"scope\\":\\"%n\\",\\"message\\":\\"%j\\"}",
+            "--drain-time-s",
+            "50"
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultEnvironmentVariables": [],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "250Mi",
+              "min": "150Mi"
+            },
+            "cpuLimits": {
+              "min": "150m",
+              "max": "200m"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20
+            },
+            "readiness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            }
+          },
+          "containerPorts": [
+            {
+              "name": "frontend",
+              "from": 8080,
+              "to": 8080
+            },
+            {
+              "name": "backoffice",
+              "from": 8081,
+              "to": 8081
+            },
+            {
+              "name": "admin",
+              "from": 9901,
+              "to": 9901
+            }
+          ],
+          "execPreStop": [
+            "bash",
+            "-c",
+            "echo -e 'POST /drain_listeners?graceful HTTP/1.1\\r\\nHost: localhost:9901\\r\\n\\r' > /dev/tcp/localhost/9901 && sleep 55s"
+          ],
+          "defaultTerminationGracePeriodSeconds": 60,
+          "defaultConfigMaps": [
+            {
+              "name": "api-gateway-envoy-config",
+              "mountPath": "/etc/envoy",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "endpoints"
+              }
+            }
+          ]
+        }
+      },
+      "listeners": {
+        "frontend": {
+          "name": "frontend",
+          "port": "8080",
+          "selectedByDefault": true,
+          "description": "Default listener for frontend API",
+          "ownedBy": {
+            "componentIds": [
+              "api-gateway-envoy"
+            ]
+          }
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.38.9",
+      "releaseNote": "### Changed\\n\\n- Updated Envoy to v1.38.9: TLS \`enforce_rsa_key_usage\` enabled by default, configurable HTTP/2 header field size, nghttp2 CVE-2026-27135 fix and MCP router enhancements"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-30T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "envoy-api-gateway_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "orchestrators",
+    "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/envoy-api-gateway/overview"
+    },
+    "itemId": "envoy-api-gateway",
+    "name": "Envoy API Gateway",
+    "resources": {
+      "services": {
+        "api-gateway": {
+          "name": "api-gateway",
+          "type": "plugin",
+          "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+          "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.37.11",
+          "componentId": "api-gateway-envoy",
+          "defaultDocumentationPath": "",
+          "defaultArgs": [
+            "-c",
+            "/etc/envoy/envoy.json",
+            "-l",
+            "{{LOG_LEVEL}}",
+            "--log-format",
+            "{\\"level\\":\\"%l\\",\\"time\\":\\"%Y-%m-%dT%T.%fZ\\",\\"scope\\":\\"%n\\",\\"message\\":\\"%j\\"}",
+            "--drain-time-s",
+            "50"
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultEnvironmentVariables": [],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "250Mi",
+              "min": "150Mi"
+            },
+            "cpuLimits": {
+              "min": "150m",
+              "max": "200m"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20
+            },
+            "readiness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            }
+          },
+          "containerPorts": [
+            {
+              "name": "frontend",
+              "from": 8080,
+              "to": 8080
+            },
+            {
+              "name": "backoffice",
+              "from": 8081,
+              "to": 8081
+            },
+            {
+              "name": "admin",
+              "from": 9901,
+              "to": 9901
+            }
+          ],
+          "execPreStop": [
+            "bash",
+            "-c",
+            "echo -e 'POST /drain_listeners?graceful HTTP/1.1\\r\\nHost: localhost:9901\\r\\n\\r' > /dev/tcp/localhost/9901 && sleep 55s"
+          ],
+          "defaultTerminationGracePeriodSeconds": 60,
+          "defaultConfigMaps": [
+            {
+              "name": "api-gateway-envoy-config",
+              "mountPath": "/etc/envoy",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "endpoints"
+              }
+            }
+          ]
+        }
+      },
+      "listeners": {
+        "frontend": {
+          "name": "frontend",
+          "port": "8080",
+          "selectedByDefault": true,
+          "description": "Default listener for frontend API",
+          "ownedBy": {
+            "componentIds": [
+              "api-gateway-envoy"
+            ]
+          }
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.37.11",
+      "releaseNote": "### Changed\\n\\n- Updated Envoy to v1.37.11: container-aware CPU detection, ext_authz error response support, HTTP/2 performance improvements and new transform and MCP filters"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-30T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "envoy-api-gateway_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "orchestrators",
+    "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/envoy-api-gateway/overview"
+    },
+    "itemId": "envoy-api-gateway",
+    "name": "Envoy API Gateway",
+    "resources": {
+      "services": {
+        "api-gateway": {
+          "name": "api-gateway",
+          "type": "plugin",
+          "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
           "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.36.2",
           "componentId": "api-gateway-envoy",
           "defaultDocumentationPath": "",
@@ -35689,7 +36234,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
