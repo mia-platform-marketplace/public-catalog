@@ -1,0 +1,52 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "categoryId": "frontendbuilder",
+  "description": "This is a backend for frontend to be used for building and managing forms.",
+  "documentation": {
+    "type": "externalLink",
+    "url": "https://docs.mia-platform.eu/docs/runtime_suite/form-service-backend/overview"
+  },
+  "image": {
+    "localPath": "../assets/form-service-backend_logo_20250410.png"
+  },
+  "itemId": "form-service-backend",
+  "name": "Form Service Backend",
+  "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/form-service-backend",
+  "resources": {
+    "services": {
+      "form-service-backend": {
+        "type": "plugin",
+        "name": "form-service-backend",
+        "description": "This is a backend for frontend to be used for building and managing forms.",
+        "dockerImage": "nexus.mia-platform.eu/backoffice/form-service-backend:2.1.3",
+        "defaultLogParser": "mia-json",
+        "containerPorts": [
+          {
+            "name": "http",
+            "from": 80,
+            "to": 3000,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    }
+  },
+  "supportedBy": "Mia-Care",
+  "supportedByImage": {
+    "localPath": "../../../../assets/img/mia-care.png"
+  },
+  "tenantId": "mia-platform",
+  "version": {
+    "name": "2.1.3",
+    "releaseNote": "Fixed a regression introduced in 2.1.2 that made every API receiving a JSON body fail when calling other services without a body (e.g. `POST /visualizer/forms` always replied 500). The `content-type` and `content-encoding` headers of the incoming request are no longer proxied to the called services."
+  },
+  "visibility": {
+    "public": true
+  },
+  "releaseDate": "2026-12-03T10:00:00.000Z",
+  "lifecycleStatus": "published",
+  "itemTypeDefinitionRef": {
+    "name": "plugin",
+    "namespace": "mia-platform"
+  }
+}
