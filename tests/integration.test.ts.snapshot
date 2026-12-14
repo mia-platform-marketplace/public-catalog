@@ -4581,6 +4581,151 @@ exports[`Sync script > should match snapshot 2`] = `
         "appointment-manager": {
           "type": "plugin",
           "name": "appointment-manager",
+          "dockerImage": "nexus.mia-platform.eu/plugins/appointment-manager:2.6.2",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "info",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "GROUPS_HEADER_KEY",
+              "value": "miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "CLIENTTYPE_HEADER_KEY",
+              "value": "client-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "BACKOFFICE_HEADER_KEY",
+              "value": "isbackoffice",
+              "valueType": "plain"
+            },
+            {
+              "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+              "value": "microservice-gateway",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_PROPERTIES_HEADER_KEY",
+              "value": "miauserproperties",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_SERVICE_NAME",
+              "value": "crud-service",
+              "valueType": "plain"
+            },
+            {
+              "name": "APPOINTMENTS_CRUD_NAME",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "CONFIGURATION_PATH",
+              "value": "/home/node/app/appointment-manager/config.json",
+              "valueType": "plain"
+            },
+            {
+              "name": "RESOURCE_ID_FIELD_NAME",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "DEFAULT_TIME_ZONE",
+              "value": "Europe/Rome",
+              "valueType": "plain"
+            }
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultConfigMaps": [
+            {
+              "name": "appointment-manager",
+              "mountPath": "/home/node/app/appointment-manager",
+              "files": [
+                {
+                  "name": "config.json",
+                  "content": "{\\n\\"users\\": {},\\n\\"channels\\": [],\\n\\"isTeleconsultationAvailable\\": false,\\n\\"isMessagingAvailable\\": false,\\n\\"isNotificationManagerAvailable\\": false,\\n\\"isTimerAvailable\\": false,\\n\\"isUserAvailable\\": false,\\n\\"isFlexibleSlotAvailable\\": false,\\n\\"isParticipantStatusAvailable\\": false\\n}"
+                }
+              ]
+            }
+          ],
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "2.6.2",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder) by updating the runtime to Node.js 22 (distroless \`nodejs22-debian13\`). Updated \`@mia-platform/custom-plugin-lib\` to v8 (Fastify 5) and TypeScript to v5, and fixed all critical and high vulnerabilities reported by the image scanner. Includes the fix of version 2.6.1: the notification of a deleted appointment is now sent correctly."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "appointment-manager.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "utility",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/appointment-manager/overview"
+    },
+    "itemId": "appointment-manager",
+    "name": "Appointment Manager",
+    "description": "Manage appointments, availabilities, slots and exceptions.",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/appointment-manager",
+    "resources": {
+      "services": {
+        "appointment-manager": {
+          "type": "plugin",
+          "name": "appointment-manager",
           "dockerImage": "nexus.mia-platform.eu/plugins/appointment-manager:2.6.0",
           "defaultEnvironmentVariables": [
             {
@@ -4693,7 +4838,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -5300,7 +5444,7 @@ exports[`Sync script > should match snapshot 2`] = `
     "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/audit-trail",
     "resources": {
       "name": "audit-trail",
-      "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/audit-trail:1.0.0",
+      "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/audit-trail:1.0.1",
       "defaultEnvironmentVariables": [
         {
           "name": "LOG_LEVEL",
@@ -13110,6 +13254,85 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "care-kit",
           "description": "This plugin exposes a bundle of web components, designed by Mia Care, that can be used within your Backoffice.",
+          "dockerImage": "nexus.mia-platform.eu/mia-care/mia-care-web-components:2.9.4",
+          "componentId": "care-kit",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "HTTP_PORT",
+              "value": "8080",
+              "valueType": "plain"
+            }
+          ],
+          "defaultProbes": {
+            "readiness": {
+              "path": "/mia-care-web-components.esm.js"
+            },
+            "liveness": {
+              "path": "/mia-care-web-components.esm.js"
+            }
+          },
+          "defaultLogParser": "mia-nginx",
+          "defaultDocumentationPath": "",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "2.9.4",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder) by moving the build and CI toolchain from the end-of-life Node.js 20 to Node.js 22. The nginx base image is now the patched \`nginx:stable-alpine\` with the Alpine packages upgraded, and vulnerable dependencies bundled in the library (highcharts, lodash, path-to-regexp and others) were updated."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-30T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "care-kit_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "frontendbuilder",
+    "description": "This plugin exposes a bundle of web components, designed by Mia Care, that can be used within your Backoffice.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/care-kit/overview"
+    },
+    "itemId": "care-kit",
+    "name": "Care Kit",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/mia-care-web-components",
+    "resources": {
+      "services": {
+        "care-kit": {
+          "type": "plugin",
+          "name": "care-kit",
+          "description": "This plugin exposes a bundle of web components, designed by Mia Care, that can be used within your Backoffice.",
           "dockerImage": "nexus.mia-platform.eu/mia-care/mia-care-web-components:2.9.3",
           "componentId": "care-kit",
           "defaultEnvironmentVariables": [
@@ -13155,7 +13378,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -13341,6 +13563,152 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "chat-service-backend",
           "description": "The Chat Service Backend is a Mia-Platform plugin acting as a proxy between your project's microservices and the Stream Chat APIs, introducing a Token Provider to validate and generate a token for your users.",
+          "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/chat-service-backend:1.0.3",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "{{LOG_LEVEL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+              "value": "microservice-gateway",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "GROUPS_HEADER_KEY",
+              "value": "miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "CLIENTTYPE_HEADER_KEY",
+              "value": "client-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "BACKOFFICE_HEADER_KEY",
+              "value": "isbackoffice",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_PROPERTIES_HEADER_KEY",
+              "value": "miauserproperties",
+              "valueType": "plain"
+            },
+            {
+              "name": "STREAM_API_KEY",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "STREAM_API_SECRET",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "STREAM_AUTH_TOKEN",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "STYLE_CONFIG",
+              "value": "/config/styles/style.json",
+              "valueType": "plain"
+            },
+            {
+              "name": "EXPIRATION_TOKEN_DURATION",
+              "value": "3600",
+              "valueType": "plain"
+            }
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultConfigMaps": [
+            {
+              "name": "chat-service-backend-styles",
+              "mountPath": "/config/styles",
+              "files": [
+                {
+                  "name": "style.json",
+                  "content": "{\\n  \\"web\\": {\\n    \\"errors\\": {\\n      \\"title\\": \\"Chat not available\\",\\n      \\"message\\": \\"You currently don't have any available chat. Please come back later to start messaging.\\"\\n    },\\n    \\"stylesheet\\": {\\n      \\"--white-snow\\": \\"#F0F0EC\\"\\n    },\\n    \\"options\\": {\\n      \\"showUnreadBadge\\": true,\\n      \\"showLastMessageTimestamp\\": true,\\n      \\"disableEmojiPicker\\": true,\\n      \\"theme\\": {\\n        \\"--white-snow\\": \\"#F0F0EC\\"\\n      }\\n    }\\n  }\\n}"
+                }
+              ]
+            }
+          ],
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.0.3",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder) by updating Node.js to v22. Updated \`@mia-platform/custom-plugin-lib\` to v8 (Fastify 5), \`@mia-platform/lc39\` to v9 and \`stream-chat\` to v8. The image now ships only production dependencies, upgrades the Alpine packages and no longer includes npm and yarn."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "chat-service-backend_logo_2025-04-23.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "utility",
+    "description": "The Chat Service Backend is a Mia-Platform plugin acting as a proxy between your project's microservices and the Stream Chat APIs, introducing a Token Provider to validate and generate a token for your users.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/chat-service-backend/overview"
+    },
+    "itemId": "chat-service-backend",
+    "name": "Chat Service Backend",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/chat-service-backend",
+    "resources": {
+      "services": {
+        "chat-service-backend": {
+          "type": "plugin",
+          "name": "chat-service-backend",
+          "description": "The Chat Service Backend is a Mia-Platform plugin acting as a proxy between your project's microservices and the Stream Chat APIs, introducing a Token Provider to validate and generate a token for your users.",
           "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/chat-service-backend:1.0.2",
           "defaultEnvironmentVariables": [
             {
@@ -13453,7 +13821,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -13773,6 +14140,75 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "chat-service-frontend",
           "description": "The Chat Service Frontend is a Mia-Platform plugin that uses the Stream React Library to provide a custom micro-frontend to chat with users registered on a target application.",
+          "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/chat-service-frontend:1.8.1",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "HTTP_PORT",
+              "value": "8080",
+              "valueType": "plain"
+            }
+          ],
+          "defaultLogParser": "mia-json",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.8.1",
+      "releaseNote": "The build toolchain moved from the end-of-life Node.js 14 to Node.js 22 (CVE-2026-111497), the nginx base image was updated to \`nginx:stable-alpine\` with Alpine upgrades, and patched \`axios\`, \`form-data\`, \`jsonwebtoken\`, \`jws\` and \`lodash\` are now enforced."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "chat-service-frontend_logo_2025-04-23.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "utility",
+    "description": "The Chat Service Frontend is a Mia-Platform plugin that uses the Stream React Library to provide a custom micro-frontend to chat with users registered on a target application.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/chat-service-frontend/overview"
+    },
+    "itemId": "chat-service-frontend",
+    "name": "Chat Service Frontend",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/chat-service-frontend",
+    "resources": {
+      "services": {
+        "chat-service-frontend": {
+          "type": "plugin",
+          "name": "chat-service-frontend",
+          "description": "The Chat Service Frontend is a Mia-Platform plugin that uses the Stream React Library to provide a custom micro-frontend to chat with users registered on a target application.",
           "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/chat-service-frontend:1.0.1",
           "defaultEnvironmentVariables": [
             {
@@ -13808,7 +14244,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -33089,6 +33524,185 @@ exports[`Sync script > should match snapshot 2`] = `
         "device-manager": {
           "type": "plugin",
           "name": "device-manager",
+          "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/device-manager:1.0.1",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "info",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "GROUPS_HEADER_KEY",
+              "value": "miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "CLIENTTYPE_HEADER_KEY",
+              "value": "client-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "BACKOFFICE_HEADER_KEY",
+              "value": "isbackoffice",
+              "valueType": "plain"
+            },
+            {
+              "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+              "value": "microservice-gateway",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_PROPERTIES_HEADER_KEY",
+              "value": "miauserproperties",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_SERVICE_URL",
+              "value": "http://crud-service",
+              "valueType": "plain"
+            },
+            {
+              "name": "TMM_SERVICE_URL",
+              "value": "http://therapy-monitoring-manager",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_DEVICES_ENDPOINT",
+              "value": "/tdm-dm-devices",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_HEALTH_DATA_ENDPOINT",
+              "value": "/tdm-dm-health-data",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_HEALTH_DATA_TYPE_ENDPOINT",
+              "value": "/tdm-dm-health-data-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "TMM_MONITORINGS_ENDPOINT",
+              "value": "/monitorings",
+              "valueType": "plain"
+            },
+            {
+              "name": "TMM_DETECTIONS_ENDPOINT",
+              "value": "/detections",
+              "valueType": "plain"
+            },
+            {
+              "name": "TMM_PROTOTYPES_ENDPOINT",
+              "value": "/prototypes",
+              "valueType": "plain"
+            },
+            {
+              "name": "MEDISANTE_PROVIDER",
+              "value": "medisante",
+              "valueType": "plain"
+            },
+            {
+              "name": "HEALTHKIT_PROVIDER",
+              "value": "healthkit",
+              "valueType": "plain"
+            },
+            {
+              "name": "STANDARD_JSON_MEDISANTE",
+              "value": "medisante-standard-json",
+              "valueType": "plain"
+            },
+            {
+              "name": "STANDARD_JSON_HEALTHKIT",
+              "value": "healthkit-standard-json",
+              "valueType": "plain"
+            },
+            {
+              "name": "MONGODB_URL",
+              "value": "{{MONGODB_URL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "DATA_ACQUISITION_JOB_COLLECTION",
+              "value": "tdm_dm_data_acquisition_jobs",
+              "valueType": "plain"
+            }
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultConfigMaps": [],
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.0.1",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder) by replacing the end-of-life Node.js 20 runtime with Node.js 22. The minimum supported Node.js version is now 22."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "device-manager_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "utility",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/device-manager/overview"
+    },
+    "itemId": "device-manager",
+    "name": "Device Manager",
+    "description": "Collect, store and visualize patient health data from medical and wearable devices.",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/device-manager",
+    "resources": {
+      "services": {
+        "device-manager": {
+          "type": "plugin",
+          "name": "device-manager",
           "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/device-manager:1.0.0",
           "defaultEnvironmentVariables": [
             {
@@ -33235,7 +33849,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -34972,6 +35585,551 @@ exports[`Sync script > should match snapshot 2`] = `
           "name": "api-gateway",
           "type": "plugin",
           "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+          "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.40.2",
+          "componentId": "api-gateway-envoy",
+          "defaultDocumentationPath": "",
+          "defaultArgs": [
+            "-c",
+            "/etc/envoy/envoy.json",
+            "-l",
+            "{{LOG_LEVEL}}",
+            "--log-format",
+            "{\\"level\\":\\"%l\\",\\"time\\":\\"%Y-%m-%dT%T.%fZ\\",\\"scope\\":\\"%n\\",\\"message\\":\\"%j\\"}",
+            "--drain-time-s",
+            "50"
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultEnvironmentVariables": [],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "250Mi",
+              "min": "150Mi"
+            },
+            "cpuLimits": {
+              "min": "150m",
+              "max": "200m"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20
+            },
+            "readiness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            }
+          },
+          "containerPorts": [
+            {
+              "name": "frontend",
+              "from": 8080,
+              "to": 8080
+            },
+            {
+              "name": "backoffice",
+              "from": 8081,
+              "to": 8081
+            },
+            {
+              "name": "admin",
+              "from": 9901,
+              "to": 9901
+            }
+          ],
+          "execPreStop": [
+            "bash",
+            "-c",
+            "echo -e 'POST /drain_listeners?graceful HTTP/1.1\\r\\nHost: localhost:9901\\r\\n\\r' > /dev/tcp/localhost/9901 && sleep 55s"
+          ],
+          "defaultTerminationGracePeriodSeconds": 60,
+          "defaultConfigMaps": [
+            {
+              "name": "api-gateway-envoy-config",
+              "mountPath": "/etc/envoy",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "endpoints"
+              }
+            }
+          ]
+        }
+      },
+      "listeners": {
+        "frontend": {
+          "name": "frontend",
+          "port": "8080",
+          "selectedByDefault": true,
+          "description": "Default listener for frontend API",
+          "ownedBy": {
+            "componentIds": [
+              "api-gateway-envoy"
+            ]
+          }
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.40.2",
+      "releaseNote": "### Changed\\n\\n- Updated Envoy to v1.40.2: stable HTTP/3 and QUIC, post-quantum TLS key exchange by default, container-aware CPU detection on by default and additional security fixes"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-30T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "envoy-api-gateway_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "orchestrators",
+    "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/envoy-api-gateway/overview"
+    },
+    "itemId": "envoy-api-gateway",
+    "name": "Envoy API Gateway",
+    "resources": {
+      "services": {
+        "api-gateway": {
+          "name": "api-gateway",
+          "type": "plugin",
+          "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+          "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.39.6",
+          "componentId": "api-gateway-envoy",
+          "defaultDocumentationPath": "",
+          "defaultArgs": [
+            "-c",
+            "/etc/envoy/envoy.json",
+            "-l",
+            "{{LOG_LEVEL}}",
+            "--log-format",
+            "{\\"level\\":\\"%l\\",\\"time\\":\\"%Y-%m-%dT%T.%fZ\\",\\"scope\\":\\"%n\\",\\"message\\":\\"%j\\"}",
+            "--drain-time-s",
+            "50"
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultEnvironmentVariables": [],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "250Mi",
+              "min": "150Mi"
+            },
+            "cpuLimits": {
+              "min": "150m",
+              "max": "200m"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20
+            },
+            "readiness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            }
+          },
+          "containerPorts": [
+            {
+              "name": "frontend",
+              "from": 8080,
+              "to": 8080
+            },
+            {
+              "name": "backoffice",
+              "from": 8081,
+              "to": 8081
+            },
+            {
+              "name": "admin",
+              "from": 9901,
+              "to": 9901
+            }
+          ],
+          "execPreStop": [
+            "bash",
+            "-c",
+            "echo -e 'POST /drain_listeners?graceful HTTP/1.1\\r\\nHost: localhost:9901\\r\\n\\r' > /dev/tcp/localhost/9901 && sleep 55s"
+          ],
+          "defaultTerminationGracePeriodSeconds": 60,
+          "defaultConfigMaps": [
+            {
+              "name": "api-gateway-envoy-config",
+              "mountPath": "/etc/envoy",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "endpoints"
+              }
+            }
+          ]
+        }
+      },
+      "listeners": {
+        "frontend": {
+          "name": "frontend",
+          "port": "8080",
+          "selectedByDefault": true,
+          "description": "Default listener for frontend API",
+          "ownedBy": {
+            "componentIds": [
+              "api-gateway-envoy"
+            ]
+          }
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.39.6",
+      "releaseNote": "### Changed\\n\\n- Updated Envoy to v1.39.6: security fixes for HTTP/2, HTTP/3, ext_authz and OAuth2, TLS keyUsage always enforced and header matching on individual values"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-30T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "envoy-api-gateway_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "orchestrators",
+    "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/envoy-api-gateway/overview"
+    },
+    "itemId": "envoy-api-gateway",
+    "name": "Envoy API Gateway",
+    "resources": {
+      "services": {
+        "api-gateway": {
+          "name": "api-gateway",
+          "type": "plugin",
+          "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+          "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.38.9",
+          "componentId": "api-gateway-envoy",
+          "defaultDocumentationPath": "",
+          "defaultArgs": [
+            "-c",
+            "/etc/envoy/envoy.json",
+            "-l",
+            "{{LOG_LEVEL}}",
+            "--log-format",
+            "{\\"level\\":\\"%l\\",\\"time\\":\\"%Y-%m-%dT%T.%fZ\\",\\"scope\\":\\"%n\\",\\"message\\":\\"%j\\"}",
+            "--drain-time-s",
+            "50"
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultEnvironmentVariables": [],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "250Mi",
+              "min": "150Mi"
+            },
+            "cpuLimits": {
+              "min": "150m",
+              "max": "200m"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20
+            },
+            "readiness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            }
+          },
+          "containerPorts": [
+            {
+              "name": "frontend",
+              "from": 8080,
+              "to": 8080
+            },
+            {
+              "name": "backoffice",
+              "from": 8081,
+              "to": 8081
+            },
+            {
+              "name": "admin",
+              "from": 9901,
+              "to": 9901
+            }
+          ],
+          "execPreStop": [
+            "bash",
+            "-c",
+            "echo -e 'POST /drain_listeners?graceful HTTP/1.1\\r\\nHost: localhost:9901\\r\\n\\r' > /dev/tcp/localhost/9901 && sleep 55s"
+          ],
+          "defaultTerminationGracePeriodSeconds": 60,
+          "defaultConfigMaps": [
+            {
+              "name": "api-gateway-envoy-config",
+              "mountPath": "/etc/envoy",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "endpoints"
+              }
+            }
+          ]
+        }
+      },
+      "listeners": {
+        "frontend": {
+          "name": "frontend",
+          "port": "8080",
+          "selectedByDefault": true,
+          "description": "Default listener for frontend API",
+          "ownedBy": {
+            "componentIds": [
+              "api-gateway-envoy"
+            ]
+          }
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.38.9",
+      "releaseNote": "### Changed\\n\\n- Updated Envoy to v1.38.9: TLS \`enforce_rsa_key_usage\` enabled by default, configurable HTTP/2 header field size, nghttp2 CVE-2026-27135 fix and MCP router enhancements"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-30T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "envoy-api-gateway_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "orchestrators",
+    "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/envoy-api-gateway/overview"
+    },
+    "itemId": "envoy-api-gateway",
+    "name": "Envoy API Gateway",
+    "resources": {
+      "services": {
+        "api-gateway": {
+          "name": "api-gateway",
+          "type": "plugin",
+          "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+          "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.37.11",
+          "componentId": "api-gateway-envoy",
+          "defaultDocumentationPath": "",
+          "defaultArgs": [
+            "-c",
+            "/etc/envoy/envoy.json",
+            "-l",
+            "{{LOG_LEVEL}}",
+            "--log-format",
+            "{\\"level\\":\\"%l\\",\\"time\\":\\"%Y-%m-%dT%T.%fZ\\",\\"scope\\":\\"%n\\",\\"message\\":\\"%j\\"}",
+            "--drain-time-s",
+            "50"
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultEnvironmentVariables": [],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "250Mi",
+              "min": "150Mi"
+            },
+            "cpuLimits": {
+              "min": "150m",
+              "max": "200m"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20
+            },
+            "readiness": {
+              "port": "frontend",
+              "path": "/healthz",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10
+            }
+          },
+          "containerPorts": [
+            {
+              "name": "frontend",
+              "from": 8080,
+              "to": 8080
+            },
+            {
+              "name": "backoffice",
+              "from": 8081,
+              "to": 8081
+            },
+            {
+              "name": "admin",
+              "from": 9901,
+              "to": 9901
+            }
+          ],
+          "execPreStop": [
+            "bash",
+            "-c",
+            "echo -e 'POST /drain_listeners?graceful HTTP/1.1\\r\\nHost: localhost:9901\\r\\n\\r' > /dev/tcp/localhost/9901 && sleep 55s"
+          ],
+          "defaultTerminationGracePeriodSeconds": 60,
+          "defaultConfigMaps": [
+            {
+              "name": "api-gateway-envoy-config",
+              "mountPath": "/etc/envoy",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "endpoints"
+              }
+            }
+          ]
+        }
+      },
+      "listeners": {
+        "frontend": {
+          "name": "frontend",
+          "port": "8080",
+          "selectedByDefault": true,
+          "description": "Default listener for frontend API",
+          "ownedBy": {
+            "componentIds": [
+              "api-gateway-envoy"
+            ]
+          }
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.37.11",
+      "releaseNote": "### Changed\\n\\n- Updated Envoy to v1.37.11: container-aware CPU detection, ext_authz error response support, HTTP/2 performance improvements and new transform and MCP filters"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-30T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "envoy-api-gateway_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "orchestrators",
+    "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/envoy-api-gateway/overview"
+    },
+    "itemId": "envoy-api-gateway",
+    "name": "Envoy API Gateway",
+    "resources": {
+      "services": {
+        "api-gateway": {
+          "name": "api-gateway",
+          "type": "plugin",
+          "description": "Envoy API Gateway to route requests to the correct service and verify the need of authentication",
           "dockerImage": "nexus.mia-platform.eu/cache/envoyproxy/envoy:v1.36.2",
           "componentId": "api-gateway-envoy",
           "defaultDocumentationPath": "",
@@ -35076,7 +36234,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -43125,6 +44282,110 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "files-service",
           "description": "Upload, download and handle your files using MongoDB, S3 or Google Storage.",
+          "dockerImage": "nexus.mia-platform.eu/plugins/files-service:2.10.8",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "{{LOG_LEVEL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_URL",
+              "value": "http://crud-service/CHANGE_WITH_YOUR_CRUD_URL",
+              "valueType": "plain"
+            },
+            {
+              "name": "CONFIG_FILE_PATH",
+              "value": "CHANGE_WITH_YOUR_CUSTOM_CONFIGURATION_PATH",
+              "valueType": "plain"
+            },
+            {
+              "name": "SERVICE_PREFIX",
+              "value": "CHANGE_WITH_YOUR_OPTIONAL_SERVICE_PREFIX",
+              "valueType": "plain"
+            },
+            {
+              "name": "PATH_PREFIX",
+              "value": "CHANGE_WITH_YOUR_OPTIONAL_PATH_PREFIX",
+              "valueType": "plain"
+            },
+            {
+              "name": "HEADERS_TO_PROXY",
+              "value": "miauserid,miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "PROJECT_HOSTNAME",
+              "value": "CHANGE_WITH_YOUR_PROJECT_HOSTNAME",
+              "valueType": "plain"
+            }
+          ],
+          "defaultDocumentationPath": "",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "2.10.8",
+      "releaseNote": "### Fixed\\n\\n- \`POST /bulk\`: a rejected file no longer crashes the process or leaves the request hanging; it now returns 415, or 503 when the storage upload fails"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-12-09T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "files-service.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "files",
+    "description": "Upload, download and handle your files using MongoDB, S3 or Google Storage.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/files-service/configuration"
+    },
+    "itemId": "files-service",
+    "name": "Files Service",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/platform/plugins/files-service",
+    "resources": {
+      "services": {
+        "files-service": {
+          "type": "plugin",
+          "name": "files-service",
+          "description": "Upload, download and handle your files using MongoDB, S3 or Google Storage.",
           "dockerImage": "nexus.mia-platform.eu/plugins/files-service:2.10.6",
           "defaultEnvironmentVariables": [
             {
@@ -43195,7 +44456,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -44564,6 +45824,129 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "form-service-backend",
           "description": "This is a backend for frontend to be used for building and managing forms.",
+          "dockerImage": "nexus.mia-platform.eu/backoffice/form-service-backend:2.1.3",
+          "defaultLogParser": "mia-json",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "2.1.3",
+      "releaseNote": "Fixed a regression introduced in 2.1.2 that made every API receiving a JSON body fail when calling other services without a body (e.g. \`POST /visualizer/forms\` always replied 500). The \`content-type\` and \`content-encoding\` headers of the incoming request are no longer proxied to the called services."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-12-03T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "form-service-backend_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "frontendbuilder",
+    "description": "This is a backend for frontend to be used for building and managing forms.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/form-service-backend/overview"
+    },
+    "itemId": "form-service-backend",
+    "name": "Form Service Backend",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/form-service-backend",
+    "resources": {
+      "services": {
+        "form-service-backend": {
+          "type": "plugin",
+          "name": "form-service-backend",
+          "description": "This is a backend for frontend to be used for building and managing forms.",
+          "dockerImage": "nexus.mia-platform.eu/backoffice/form-service-backend:2.1.2",
+          "defaultLogParser": "mia-json",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "2.1.2",
+      "releaseNote": "Fixed all critical and high vulnerabilities reported by the image scanner: base image updated to \`node:24-alpine\`, \`@mia-platform/custom-plugin-lib\` updated to v8 (Fastify 5), npm and yarn removed from the final image. Breaking change: Node.js 22 or later is required. The image resolves to a Node.js version fixed for CVE-2026-111497."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-03T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "form-service-backend_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "frontendbuilder",
+    "description": "This is a backend for frontend to be used for building and managing forms.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/form-service-backend/overview"
+    },
+    "itemId": "form-service-backend",
+    "name": "Form Service Backend",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/form-service-backend",
+    "resources": {
+      "services": {
+        "form-service-backend": {
+          "type": "plugin",
+          "name": "form-service-backend",
+          "description": "This is a backend for frontend to be used for building and managing forms.",
           "dockerImage": "nexus.mia-platform.eu/backoffice/form-service-backend:2.1.1",
           "defaultLogParser": "mia-json",
           "containerPorts": [
@@ -44592,7 +45975,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -60175,6 +61557,140 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "messaging-service",
           "description": "Send messages to your users through various channels",
+          "dockerImage": "nexus.mia-platform.eu/plugins/messaging-service:1.7.3",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "{{LOG_LEVEL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "GROUPS_HEADER_KEY",
+              "value": "miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "CLIENTTYPE_HEADER_KEY",
+              "value": "client-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "BACKOFFICE_HEADER_KEY",
+              "value": "isbackoffice",
+              "valueType": "plain"
+            },
+            {
+              "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+              "value": "microservice-gateway",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_PROPERTIES_HEADER_KEY",
+              "value": "miauserproperties",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_SERVICE_NAME",
+              "value": "crud-service",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERS_CRUD_NAME",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "TEMPLATES_CRUD_NAME",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "SMS_SERVICE_NAME",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "CONFIGURATION_PATH",
+              "value": "/home/node/app/messaging-service/config.json",
+              "valueType": "plain"
+            }
+          ],
+          "defaultLogParser": "mia-json",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.7.3",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder): verified that the \`node:24-alpine\` base image resolves to a patched Node.js (>= 24.22.1). The final image scan reports no critical or high findings."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "messaging-service_logo_20250507.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "notification",
+    "description": "Send messages to your users through various channels",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/messaging-service/overview"
+    },
+    "itemId": "messaging-service",
+    "name": "Messaging Service",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/messaging-service",
+    "resources": {
+      "services": {
+        "messaging-service": {
+          "type": "plugin",
+          "name": "messaging-service",
+          "description": "Send messages to your users through various channels",
           "dockerImage": "nexus.mia-platform.eu/plugins/messaging-service:1.7.1",
           "defaultEnvironmentVariables": [
             {
@@ -60275,7 +61791,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -64326,6 +65841,178 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "notification-manager-service",
           "description": "The Notification Manager provides an HTTP and Kafka interface to send notifications to users through various channels, namely e-mail, SMS, push notification, voice and whatsapp.",
+          "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/notification-manager:2.6.2",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "{{LOG_LEVEL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "GROUPS_HEADER_KEY",
+              "value": "miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "CLIENTTYPE_HEADER_KEY",
+              "value": "client-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "BACKOFFICE_HEADER_KEY",
+              "value": "isbackoffice",
+              "valueType": "plain"
+            },
+            {
+              "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+              "value": "microservice-gateway",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_PROPERTIES_HEADER_KEY",
+              "value": "miauserproperties",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERS_CRUD_NAME",
+              "value": "",
+              "valueType": "plain"
+            },
+            {
+              "name": "TEMPLATES_CRUD_NAME",
+              "value": "",
+              "valueType": "plain"
+            },
+            {
+              "name": "EVENTS_CRUD_NAME",
+              "value": "",
+              "valueType": "plain"
+            },
+            {
+              "name": "EVENTS_SETTINGS_CRUD_NAME",
+              "value": "",
+              "valueType": "plain"
+            },
+            {
+              "name": "NOTIFICATIONS_CRUD_NAME",
+              "value": "",
+              "valueType": "plain"
+            },
+            {
+              "name": "NOTIFICATIONS_SETTINGS_CRUD_NAME",
+              "value": "",
+              "valueType": "plain"
+            },
+            {
+              "name": "NOTIFICATIONS_MESSAGES_VIEW_NAME",
+              "value": "",
+              "valueType": "plain",
+              "description": "Require MongoDB view, otherwise remove the env var"
+            }
+          ],
+          "defaultResources": {
+            "cpuLimits": {
+              "max": "100m",
+              "min": "50m"
+            },
+            "memoryLimits": {
+              "max": "120Mi",
+              "min": "50Mi"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "path": "/-/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20,
+              "timeoutSeconds": 1,
+              "failureThreshold": 3
+            },
+            "readiness": {
+              "path": "/-/ready",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "timeoutSeconds": 1,
+              "successThreshold": 1,
+              "failureThreshold": 3
+            }
+          },
+          "defaultLogParser": "mia-json",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "version": {
+      "name": "2.6.2",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder) by rebuilding the image on Node.js 22. Updated \`@mia-platform/custom-plugin-lib\` to v8 (Fastify 5) and \`firebase-admin\` to v13, and fixed all critical and high vulnerabilities reported by the image scanner. The image now ships only production dependencies, without npm and yarn."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "notification-manager-service_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "notification",
+    "description": "The Notification Manager provides an HTTP and Kafka interface to send notifications to users through various channels, namely e-mail, SMS, push notification, voice and whatsapp.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/notification-manager/overview"
+    },
+    "itemId": "notification-manager-service",
+    "name": "Notification Manager Service",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/notification-manager",
+    "resources": {
+      "services": {
+        "notification-manager-service": {
+          "type": "plugin",
+          "name": "notification-manager-service",
+          "description": "The Notification Manager provides an HTTP and Kafka interface to send notifications to users through various channels, namely e-mail, SMS, push notification, voice and whatsapp.",
           "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/notification-manager:2.6.1",
           "defaultEnvironmentVariables": [
             {
@@ -64464,7 +66151,6 @@ exports[`Sync script > should match snapshot 2`] = `
     },
     "releaseDate": "2026-09-02T10:00:00.000Z",
     "lifecycleStatus": "published",
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -67422,6 +69108,150 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "o3-dicom-service",
           "description": "The O3 DICOM Service is a microservice that allows you to interact with a DICOM PACS, in order to manage worklists, exams, notification coming from the PACS and OTP for the DICOM Viewer.",
+          "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/o3-dicom-service:0.1.8",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "{{LOG_LEVEL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "GROUPS_HEADER_KEY",
+              "value": "miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "CLIENTTYPE_HEADER_KEY",
+              "value": "client-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "BACKOFFICE_HEADER_KEY",
+              "value": "isbackoffice",
+              "valueType": "plain"
+            },
+            {
+              "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+              "value": "microservice-gateway",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_PROPERTIES_HEADER_KEY",
+              "value": "miauserproperties",
+              "valueType": "plain"
+            },
+            {
+              "name": "PACS_SERVICE_URL",
+              "valueType": "plain",
+              "value": "CHANGE ME"
+            },
+            {
+              "name": "PACS_POST_EXAM_ENDPOINT",
+              "valueType": "plain",
+              "value": "CHANGE ME"
+            },
+            {
+              "name": "PACS_AUTHORIZATION_TOKEN",
+              "valueType": "plain",
+              "value": "CHANGE ME"
+            },
+            {
+              "name": "DICOM_VIEWER_URL",
+              "valueType": "plain",
+              "value": "CHANGE ME"
+            },
+            {
+              "name": "VIEWER_GET_TOKEN_ENDPOINT",
+              "valueType": "plain",
+              "value": "CHANGE ME"
+            },
+            {
+              "name": "DICOM_UID_ROOT",
+              "valueType": "plain",
+              "value": "CHANGE ME"
+            },
+            {
+              "name": "CRUD_SERVICE",
+              "valueType": "plain",
+              "value": "crud-service"
+            }
+          ],
+          "defaultLogParser": "mia-json",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "0.1.8",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder) by updating Node.js to v22. Updated \`@mia-platform/custom-plugin-lib\` to v8 (Fastify 5) and \`@fastify/multipart\` to v9. The image now ships only production dependencies, upgrades the Alpine packages and no longer includes npm and yarn."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "o3-dicom-service.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "utility",
+    "description": "The O3 DICOM Service is a microservice that allows you to interact with a DICOM PACS, in order to manage worklists, exams, notification coming from the PACS and OTP for the DICOM Viewer.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/o3-dicom-service/overview"
+    },
+    "itemId": "o3-dicom-service",
+    "name": "O3 DICOM Service",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/o3-dicom-service",
+    "resources": {
+      "services": {
+        "o3-dicom-service": {
+          "type": "plugin",
+          "name": "o3-dicom-service",
+          "description": "The O3 DICOM Service is a microservice that allows you to interact with a DICOM PACS, in order to manage worklists, exams, notification coming from the PACS and OTP for the DICOM Viewer.",
           "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/o3-dicom-service:0.1.7",
           "defaultEnvironmentVariables": [
             {
@@ -67532,7 +69362,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -88193,6 +90022,129 @@ exports[`Sync script > should match snapshot 2`] = `
         "sms-service": {
           "type": "plugin",
           "name": "sms-service",
+          "dockerImage": "nexus.mia-platform.eu/plugins/sms-service:1.2.2",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "{{LOG_LEVEL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "GROUPS_HEADER_KEY",
+              "value": "miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "CLIENTTYPE_HEADER_KEY",
+              "value": "client-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "BACKOFFICE_HEADER_KEY",
+              "value": "isbackoffice",
+              "valueType": "plain"
+            },
+            {
+              "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+              "value": "microservice-gateway",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_PROPERTIES_HEADER_KEY",
+              "value": "miauserproperties",
+              "valueType": "plain"
+            },
+            {
+              "name": "SERVICE_PROVIDER",
+              "value": "twilio",
+              "valueType": "plain"
+            },
+            {
+              "name": "TWILIO_ACCOUNT_SID",
+              "value": "{{CHANGE-TWILIO_ACCOUNT_SID}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "TWILIO_AUTH_TOKEN",
+              "value": "{{CHANGE-TWILIO_AUTH_TOKEN}}",
+              "valueType": "plain"
+            }
+          ],
+          "defaultLogParser": "mia-json",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.2.2",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder) by updating Node.js to v22. Updated \`@mia-platform/custom-plugin-lib\` to v8 (Fastify 5), \`@fastify/rate-limit\` to v10 and \`twilio\` to v6, and removed vulnerable transitive dependencies. The image now ships only production dependencies, upgrades the Alpine packages and no longer includes npm and yarn."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "sms-service_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "utility",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/sms-service/configuration"
+    },
+    "itemId": "sms-service",
+    "name": "SMS Service",
+    "description": "Send SMS using Kaleyra or Twilio",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/sms-service",
+    "resources": {
+      "services": {
+        "sms-service": {
+          "type": "plugin",
+          "name": "sms-service",
           "dockerImage": "nexus.mia-platform.eu/plugins/sms-service:1.2.1",
           "defaultEnvironmentVariables": [
             {
@@ -88283,7 +90235,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -91561,6 +93512,182 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "therapy-and-monitoring-manager",
           "description": "The Therapy and Monitoring Manager (TMM) is a service that enables health care professionals to manage patients therapies and monitor patients health conditions, adherence and compliance to therapy.",
+          "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/therapy-monitoring-manager:1.0.2",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "trace",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "GROUPS_HEADER_KEY",
+              "value": "miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "CLIENTTYPE_HEADER_KEY",
+              "value": "client-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "BACKOFFICE_HEADER_KEY",
+              "value": "isbackoffice",
+              "valueType": "plain"
+            },
+            {
+              "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+              "value": "microservice-gateway",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_PROPERTIES_HEADER_KEY",
+              "value": "miauserproperties",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_SERVICE_URL",
+              "value": "http://crud-service",
+              "valueType": "plain"
+            },
+            {
+              "name": "MONITORINGS_CRUD_NAME",
+              "value": "monitorings",
+              "valueType": "plain"
+            },
+            {
+              "name": "THERAPIES_CRUD_NAME",
+              "value": "therapies",
+              "valueType": "plain"
+            },
+            {
+              "name": "DETECTIONS_CRUD_NAME",
+              "value": "detections",
+              "valueType": "plain"
+            },
+            {
+              "name": "DETECTIONS_GRACE_PERIOD",
+              "value": "30",
+              "valueType": "plain"
+            },
+            {
+              "name": "DETECTIONS_TIME_ZONE",
+              "value": "UTC",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRON_SCHEDULE",
+              "value": "0 0 * * *",
+              "valueType": "plain"
+            },
+            {
+              "name": "PROTOTYPES_CONFIG_FILE_PATH",
+              "value": "/home/config/prototypes-definition.json",
+              "valueType": "plain"
+            },
+            {
+              "name": "VALIDATION_SERVICE",
+              "value": "integrated",
+              "valueType": "plain"
+            },
+            {
+              "name": "DEFAULT_ADHERENCE_STATUS",
+              "value": "disabled",
+              "valueType": "plain"
+            },
+            {
+              "name": "DEFAULT_COMPLIANCE_STATUS",
+              "value": "disabled",
+              "valueType": "plain"
+            }
+          ],
+          "defaultLogParser": "mia-json",
+          "defaultConfigMaps": [
+            {
+              "name": "prototypes",
+              "mountPath": "/home/config/",
+              "files": [
+                {
+                  "name": "prototypes-definition.json",
+                  "content": "[]"
+                }
+              ]
+            }
+          ],
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.0.2",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder) by moving the runtime image from Node.js 20 to \`distroless/nodejs22-debian13\`. Updated \`@mia-platform/custom-plugin-lib\` to v8 (Fastify 5) and fixed all critical and high vulnerabilities reported by the image scanner. Includes the fix of version 1.0.1: the Dockerfile launch command."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "therapy-and-monitoring-manager_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "utility",
+    "description": "The Therapy and Monitoring Manager (TMM) is a service that enables health care professionals to manage patients therapies and monitor patients health conditions, adherence and compliance to therapy.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/therapy-and-monitoring-manager/overview"
+    },
+    "itemId": "therapy-and-monitoring-manager",
+    "name": "Therapy and Monitoring Manager",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/therapy-monitoring-manager",
+    "resources": {
+      "services": {
+        "therapy-and-monitoring-manager": {
+          "type": "plugin",
+          "name": "therapy-and-monitoring-manager",
+          "description": "The Therapy and Monitoring Manager (TMM) is a service that enables health care professionals to manage patients therapies and monitor patients health conditions, adherence and compliance to therapy.",
           "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/therapy-monitoring-manager:1.0.0",
           "defaultEnvironmentVariables": [
             {
@@ -91878,7 +94005,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
@@ -97022,6 +99148,162 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "user-manager-service",
           "description": "The User Manager Service combines the Authentication Service (e.g. Auth0 Client) and the CRUD into a unique service for user management.",
+          "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/user-manager-service:1.6.2",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "{{LOG_LEVEL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "GROUPS_HEADER_KEY",
+              "value": "miausergroups",
+              "valueType": "plain"
+            },
+            {
+              "name": "CLIENTTYPE_HEADER_KEY",
+              "value": "client-type",
+              "valueType": "plain"
+            },
+            {
+              "name": "BACKOFFICE_HEADER_KEY",
+              "value": "isbackoffice",
+              "valueType": "plain"
+            },
+            {
+              "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+              "value": "microservice-gateway",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_PROPERTIES_HEADER_KEY",
+              "value": "miauserproperties",
+              "valueType": "plain"
+            },
+            {
+              "name": "AUTH_SERVICE",
+              "value": "auth0-client",
+              "valueType": "plain"
+            },
+            {
+              "name": "UMS_CONFIG_CRUD_ENDPOINT",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "USERS_CRUD_ENDPOINT",
+              "value": "CHANGE VALUE",
+              "valueType": "plain"
+            },
+            {
+              "name": "AUTH_CONNECTION",
+              "value": "Username-Password-Authentication",
+              "valueType": "plain"
+            }
+          ],
+          "defaultResources": {
+            "cpuLimits": {
+              "max": "50m",
+              "min": "50m"
+            },
+            "memoryLimits": {
+              "max": "70Mi",
+              "min": "50Mi"
+            }
+          },
+          "defaultProbes": {
+            "liveness": {
+              "path": "/-/healthz",
+              "initialDelaySeconds": 15,
+              "periodSeconds": 20,
+              "timeoutSeconds": 1,
+              "failureThreshold": 3
+            },
+            "readiness": {
+              "path": "/-/ready",
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "timeoutSeconds": 1,
+              "successThreshold": 1,
+              "failureThreshold": 3
+            }
+          },
+          "defaultLogParser": "mia-json",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.6.2",
+      "releaseNote": "Fixed CVE-2026-111497 (Node.js Brotli decoder) by moving the runtime image to \`distroless/nodejs22-debian13\` (Node.js >= 22.23.4). Updated \`@mia-platform/custom-plugin-lib\` to v8 (Fastify 5) and fixed all critical and high vulnerabilities reported by the image scanner. Includes the fix of version 1.6.1: the Dockerfile launch command for distroless."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-11-09T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "user-manager-service.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "utility",
+    "description": "The User Manager Service combines the Authentication Service (e.g. Auth0 Client) and the CRUD into a unique service for user management.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/user-manager-service/overview"
+    },
+    "itemId": "user-manager-service",
+    "name": "User Manager Service",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/user-manager-service",
+    "resources": {
+      "services": {
+        "user-manager-service": {
+          "type": "plugin",
+          "name": "user-manager-service",
+          "description": "The User Manager Service combines the Authentication Service (e.g. Auth0 Client) and the CRUD into a unique service for user management.",
           "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/user-manager-service:1.6.0",
           "defaultEnvironmentVariables": [
             {
@@ -97299,7 +99581,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
