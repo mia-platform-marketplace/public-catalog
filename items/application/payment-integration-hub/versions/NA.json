@@ -970,7 +970,7 @@
             "min": "80Mi"
           }
         },
-        "dockerImage": "nexus.mia-platform.eu/plugins/invoice-service:1.0.3",
+        "dockerImage": "nexus.mia-platform.eu/plugins/invoice-service:1.0.4",
         "name": "invoice-service",
         "type": "plugin"
       },

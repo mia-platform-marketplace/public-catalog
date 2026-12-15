@@ -1,0 +1,113 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "categoryId": "notification",
+  "description": "This microservice offers some useful features for easily and safely handling the push notifications data.",
+  "documentation": {
+    "type": "externalLink",
+    "url": "https://docs.mia-platform.eu/docs/runtime_suite/push-notification-manager/configuration"
+  },
+  "image": {
+    "localPath": "../assets/push-notification-manager.png"
+  },
+  "itemId": "push-notification-manager",
+  "name": "Push Notification Manager",
+  "repositoryUrl": "https://git.tools.mia-platform.eu/platform/plugins/notifications-manager",
+  "resources": {
+    "services": {
+      "push-notification-manager": {
+        "type": "plugin",
+        "name": "push-notification-manager",
+        "description": "This microservice offers some useful features for easily and safely handling the push notifications data.",
+        "dockerImage": "nexus.mia-platform.eu/plugins/notifications-manager:2.0.2",
+        "defaultEnvironmentVariables": [
+          {
+            "name": "LOG_LEVEL",
+            "value": "{{LOG_LEVEL}}",
+            "valueType": "plain"
+          },
+          {
+            "name": "HTTP_PORT",
+            "value": "3000",
+            "valueType": "plain"
+          },
+          {
+            "name": "USERID_HEADER_KEY",
+            "value": "miauserid",
+            "valueType": "plain"
+          },
+          {
+            "name": "GROUPS_HEADER_KEY",
+            "value": "miausergroups",
+            "valueType": "plain"
+          },
+          {
+            "name": "CLIENTTYPE_HEADER_KEY",
+            "value": "client-type",
+            "valueType": "plain"
+          },
+          {
+            "name": "BACKOFFICE_HEADER_KEY",
+            "value": "isbackoffice",
+            "valueType": "plain"
+          },
+          {
+            "name": "USER_PROPERTIES_HEADER_KEY",
+            "value": "miauserproperties",
+            "valueType": "plain"
+          },
+          {
+            "name": "MICROSERVICE_GATEWAY_SERVICE_NAME",
+            "value": "microservice-gateway",
+            "valueType": "plain"
+          },
+          {
+            "name": "CRUD_SERVICE_NAME",
+            "value": "crud-service",
+            "valueType": "plain"
+          },
+          {
+            "name": "NOTIFICATIONS_COLLECTION_NAME",
+            "value": "CHANGE_WITH_YOUR_NOTIFICATIONS_COLLECTION",
+            "valueType": "plain"
+          },
+          {
+            "name": "SERVICE_PREFIX",
+            "value": "CHANGE_WITH_YOUR_OPTIONAL_SERVICE_PREFIX",
+            "valueType": "plain"
+          },
+          {
+            "name": "PATH_PREFIX",
+            "value": "CHANGE_WITH_YOUR_OPTIONAL_PATH_PREFIX",
+            "valueType": "plain"
+          }
+        ],
+        "containerPorts": [
+          {
+            "name": "http",
+            "from": 80,
+            "to": 3000,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    }
+  },
+  "supportedBy": "Mia-Platform",
+  "supportedByImage": {
+    "localPath": "../../../../assets/img/mia-platform-logo-2023.png"
+  },
+  "tenantId": "mia-platform",
+  "version": {
+    "name": "2.0.2",
+    "releaseNote": "### Security\n\n- Fixed critical and high vulnerabilities: Docker base image updated to `node:10.24.1-alpine3.11` with OS packages upgraded, bundled npm updated to 6.14.18, bundled yarn updated to 1.22.22, transitive dependencies updated (bson, proxy-addr, qs, semver, simple-get, js-yaml, minimatch, brace-expansion)"
+  },
+  "visibility": {
+    "public": true
+  },
+  "releaseDate": "2026-11-30T00:00:00.000Z",
+  "lifecycleStatus": "published",
+  "itemTypeDefinitionRef": {
+    "name": "plugin",
+    "namespace": "mia-platform"
+  }
+}
