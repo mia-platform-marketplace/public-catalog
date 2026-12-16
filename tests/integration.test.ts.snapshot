@@ -16663,6 +16663,267 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "crud-service",
           "description": "Use Mia-Platform core Crud Service to manage different instances of the service.",
+          "dockerImage": "nexus.mia-platform.eu/core/crud-service:7.5.2",
+          "componentId": "crud-service",
+          "mapEnvVarToMountPath": {
+            "collections": {
+              "type": "folder",
+              "envName": "COLLECTION_DEFINITION_FOLDER"
+            }
+          },
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "{{LOG_LEVEL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "COLLECTION_DEFINITION_FOLDER",
+              "value": "/home/node/app/collections",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_ID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_LIMIT_CONSTRAINT_ENABLED",
+              "value": "{{CRUD_LIMIT_CONSTRAINT_ENABLED}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "EXPOSE_METRICS",
+              "value": "false",
+              "valueType": "plain"
+            },
+            {
+              "name": "MONGODB_URL",
+              "value": "{{MONGODB_URL}}",
+              "valueType": "plain"
+            }
+          ],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "300Mi",
+              "min": "70Mi"
+            },
+            "cpuLimits": {
+              "max": "400m",
+              "min": "100m"
+            }
+          },
+          "defaultConfigMaps": [
+            {
+              "name": "crud-service-collections",
+              "mountPath": "/home/node/app/collections",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "collections"
+              }
+            }
+          ],
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "7.5.2",
+      "releaseNote": "### Fixed\\n\\n- GeoJSON Points stored in fields not declared as \`GeoPoint\` (e.g. \`RawObject\`) are returned as they are, like in v7.0.2 and earlier. Since v7.0.3 every GeoJSON Point found in the documents was returned as an array of coordinates, regardless of the field type, making \`RawObject\` responses not compliant with their schema. The fields declared as \`GeoPoint\`, including the arrays of \`GeoPoint\` and the documents returned by \`PATCH\` on writable views, are still returned as an array of coordinates"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-12-15T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "crud-service_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "database",
+    "description": "Use Mia-Platform core Crud Service to manage different instances of the service.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/crud-service/overview_and_usage"
+    },
+    "itemId": "crud-service",
+    "name": "CRUD Service",
+    "repositoryUrl": "https://github.com/mia-platform/crud-service",
+    "resources": {
+      "services": {
+        "crud-service": {
+          "type": "plugin",
+          "name": "crud-service",
+          "description": "Use Mia-Platform core Crud Service to manage different instances of the service.",
+          "dockerImage": "nexus.mia-platform.eu/core/crud-service:7.5.1",
+          "componentId": "crud-service",
+          "mapEnvVarToMountPath": {
+            "collections": {
+              "type": "folder",
+              "envName": "COLLECTION_DEFINITION_FOLDER"
+            }
+          },
+          "defaultEnvironmentVariables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "{{LOG_LEVEL}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "HTTP_PORT",
+              "value": "3000",
+              "valueType": "plain"
+            },
+            {
+              "name": "COLLECTION_DEFINITION_FOLDER",
+              "value": "/home/node/app/collections",
+              "valueType": "plain"
+            },
+            {
+              "name": "USER_ID_HEADER_KEY",
+              "value": "miauserid",
+              "valueType": "plain"
+            },
+            {
+              "name": "TRUSTED_PROXIES",
+              "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+              "valueType": "plain"
+            },
+            {
+              "name": "CRUD_LIMIT_CONSTRAINT_ENABLED",
+              "value": "{{CRUD_LIMIT_CONSTRAINT_ENABLED}}",
+              "valueType": "plain"
+            },
+            {
+              "name": "EXPOSE_METRICS",
+              "value": "false",
+              "valueType": "plain"
+            },
+            {
+              "name": "MONGODB_URL",
+              "value": "{{MONGODB_URL}}",
+              "valueType": "plain"
+            }
+          ],
+          "defaultResources": {
+            "memoryLimits": {
+              "max": "300Mi",
+              "min": "70Mi"
+            },
+            "cpuLimits": {
+              "max": "400m",
+              "min": "100m"
+            }
+          },
+          "defaultConfigMaps": [
+            {
+              "name": "crud-service-collections",
+              "mountPath": "/home/node/app/collections",
+              "files": [],
+              "viewAsReadOnly": true,
+              "link": {
+                "targetSection": "collections"
+              }
+            }
+          ],
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 3000,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Platform",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "7.5.1",
+      "releaseNote": "### Changed\\n\\n- support \`$ne\` operator on fields with nullable array type (e.g. \`[\\"array\\", \\"null\\"]\`)\\n\\n### Fixed\\n\\n- Docker image: \`/home/node\` is now readable by any user, so the service starts again when run with an arbitrary uid (e.g. a Kubernetes \`runAsUser\`)\\n- updated the npm bundled in the Docker image to \`v11.21.3\` to fix vulnerabilities of \`undici\` and \`brace-expansion\`\\n- Docker image base moved from Debian 12 (bookworm) to Debian 13 (trixie), \`node:26.13.1-trixie-slim\`, to close OS vulnerabilities without a fix on bookworm (among them CVE-2023-45853 on zlib)"
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-12-15T00:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "crud-service_logo_20250410.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-platform-logo-2023.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "database",
+    "description": "Use Mia-Platform core Crud Service to manage different instances of the service.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/crud-service/overview_and_usage"
+    },
+    "itemId": "crud-service",
+    "name": "CRUD Service",
+    "repositoryUrl": "https://github.com/mia-platform/crud-service",
+    "resources": {
+      "services": {
+        "crud-service": {
+          "type": "plugin",
+          "name": "crud-service",
+          "description": "Use Mia-Platform core Crud Service to manage different instances of the service.",
           "dockerImage": "nexus.mia-platform.eu/core/crud-service:7.4.0",
           "componentId": "crud-service",
           "mapEnvVarToMountPath": {
@@ -16760,7 +17021,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
