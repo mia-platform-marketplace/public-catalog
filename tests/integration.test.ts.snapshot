@@ -35709,6 +35709,75 @@ exports[`Sync script > should match snapshot 2`] = `
           "type": "plugin",
           "name": "email-builder",
           "description": "Build and manage custom html email templates.",
+          "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/email-builder:1.1.1",
+          "defaultEnvironmentVariables": [
+            {
+              "name": "HTTP_PORT",
+              "value": "8080",
+              "valueType": "plain"
+            }
+          ],
+          "defaultLogParser": "mia-nginx",
+          "containerPorts": [
+            {
+              "name": "http",
+              "from": 80,
+              "to": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    },
+    "supportedBy": "Mia-Care",
+    "tenantId": "mia-platform",
+    "version": {
+      "name": "1.1.1",
+      "releaseNote": "Updated \`@usewaypoint/email-builder\` to 0.0.9, \`@usewaypoint/block-text\` to 0.0.7, \`react\` to 18.3.1 and \`zustand\` to 4.5.7."
+    },
+    "visibility": {
+      "public": true
+    },
+    "releaseDate": "2026-12-22T10:00:00.000Z",
+    "lifecycleStatus": "published",
+    "itemTypeDefinitionRef": {
+      "name": "plugin",
+      "namespace": "mia-platform"
+    },
+    "isLatest": true,
+    "__STATE__": "PUBLIC",
+    "creatorId": "marketplace-sync",
+    "image": [
+      {
+        "name": "email-builder.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ],
+    "supportedByImage": [
+      {
+        "name": "mia-care.png",
+        "creatorId": "marketplace-sync",
+        "updaterId": "marketplace-sync"
+      }
+    ]
+  },
+  {
+    "categoryId": "notification",
+    "description": "Build and manage custom html email templates.",
+    "documentation": {
+      "type": "externalLink",
+      "url": "https://docs.mia-platform.eu/docs/runtime_suite/email-builder/overview"
+    },
+    "itemId": "email-builder",
+    "name": "Email Builder",
+    "repositoryUrl": "https://git.tools.mia-platform.eu/mia-care/platform/plugins/email-builder",
+    "resources": {
+      "services": {
+        "email-builder": {
+          "type": "plugin",
+          "name": "email-builder",
+          "description": "Build and manage custom html email templates.",
           "dockerImage": "nexus.mia-platform.eu/mia-care/plugins/email-builder:1.1.0",
           "defaultEnvironmentVariables": [
             {
@@ -35744,7 +35813,6 @@ exports[`Sync script > should match snapshot 2`] = `
       "name": "plugin",
       "namespace": "mia-platform"
     },
-    "isLatest": true,
     "__STATE__": "PUBLIC",
     "creatorId": "marketplace-sync",
     "image": [
